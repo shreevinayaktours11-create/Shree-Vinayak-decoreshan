@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d28d9">
+<title>Shree Vinayak Decoration</title>
+<style>
+:root{--p:#6d28d9;--bg:#f6f4fb;--ink:#211a2b}*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#6d28d9,#a855f7);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{font-size:22px;margin:0 0 5px}header p{margin:0;opacity:.9}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:white;position:sticky;top:0}
+nav button{border:0;background:#eee8fb;color:#4c1d95;padding:10px 13px;border-radius:10px;white-space:nowrap;font-weight:600}
+nav button.active{background:var(--p);color:white}
+main{padding:14px;max-width:760px;margin:auto}.panel{display:none}.panel.active{display:block}
+.card{background:white;border-radius:16px;padding:16px;margin:0 0 13px;box-shadow:0 2px 12px #24103a0d}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#f3edff;padding:13px;border-radius:12px}.stat b{display:block;font-size:22px;color:var(--p)}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd5e8;border-radius:10px;font:inherit;background:white}
+button.primary{background:var(--p);color:white;border:0;padding:12px 16px;border-radius:10px;font-weight:700;margin-top:12px}
+button.danger{background:#fee2e2;color:#991b1b;border:0;padding:7px 10px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 6px;border-bottom:1px solid #eee;text-align:left}
+.small{color:#766d80;font-size:12px}.empty{color:#888;text-align:center;padding:18px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+h2{font-size:18px;margin:0 0 12px}.hint{font-size:12px;color:#746a80;margin-top:8px}
+</style>
+</head>
+<body>
+<header><h1>🎈 Shree Vinayak Decoration</h1><p>Booking • Stock • Billing • Profit Management</p></header>
+<nav>
+<button class="active" data-tab="home">होम</button><button data-tab="booking">बुकिंग</button>
+<button data-tab="stock">स्टॉक</button><button data-tab="expense">खर्च</button><button data-tab="report">रिपोर्ट</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="card"><h2>बिजनेस डैशबोर्ड</h2><div class="grid">
+<div class="stat"><span class="small">कुल बुकिंग</span><b id="sBookings">0</b></div>
+<div class="stat"><span class="small">कुल बिक्री</span><b id="sSales">₹0</b></div>
+<div class="stat"><span class="small">कुल खर्च</span><b id="sExpense">₹0</b></div>
+<div class="stat"><span class="small">अनुमानित लाभ</span><b id="sProfit">₹0</b></div>
+</div></div>
+<div class="card"><h2>जरूरी जानकारी</h2><p class="small">अपनी बुकिंग, सामान और खर्च दर्ज करें। डेटा इसी मोबाइल के ब्राउज़र/ऐप में सेव होगा। नियमित बैकअप रखें।</p></div>
+</section>
+<section id="booking" class="panel">
+<div class="card"><h2>नई Decoration Booking</h2>
+<label>ग्राहक का नाम</label><input id="cName" placeholder="ग्राहक का नाम">
+<label>मोबाइल नंबर</label><input id="cPhone" inputmode="tel" placeholder="मोबाइल नंबर">
+<label>कार्यक्रम</label><select id="event"><option>Birthday</option><option>Anniversary</option><option>Engagement</option><option>Wedding</option><option>Annaprashan</option><option>Other</option></select>
+<label>कार्यक्रम की तारीख</label><input id="eventDate" type="date">
+<label>पता / जगह</label><input id="cAddress" placeholder="कार्यक्रम का पता">
+<label>कुल चार्ज (₹)</label><input id="charge" type="number" min="0" placeholder="जैसे 5000">
+<label>Advance मिला (₹)</label><input id="advance" type="number" min="0" value="0">
+<label>नोट</label><textarea id="bNote" rows="2" placeholder="डिजाइन या अन्य जानकारी"></textarea>
+<button class="primary" onclick="addBooking()">बुकिंग सेव करें</button>
+</div><div class="card"><h2>बुकिंग सूची</h2><div id="bookingList"></div></div>
+</section>
+<section id="stock" class="panel">
+<div class="card"><h2>स्टॉक में सामान जोड़ें</h2>
+<label>सामान का नाम</label><input id="iName" placeholder="जैसे Balloon, Stand, LED">
+<label>कुल मात्रा</label><input id="iQty" type="number" min="0" placeholder="मात्रा">
+<label>प्रति यूनिट खरीद कीमत (₹)</label><input id="iCost" type="number" min="0" placeholder="खरीद कीमत">
+<label>प्रति यूनिट ग्राहक रेट (₹)</label><input id="iRate" type="number" min="0" placeholder="बिक्री रेट">
+<button class="primary" onclick="addItem()">स्टॉक सेव करें</button>
+</div><div class="card"><h2>स्टॉक सूची</h2><div id="stockList"></div></div>
+<div class="card"><h2>सामान इस्तेमाल / मात्रा घटाएँ</h2>
+<label>सामान चुनें</label><select id="useItem"></select>
+<label>इस्तेमाल की मात्रा</label><input id="useQty" type="number" min="1" placeholder="मात्रा">
+<button class="primary" onclick="useStock()">स्टॉक घटाएँ</button><p class="hint">इस्तेमाल की गई मात्रा स्टॉक से घटेगी।</p>
+</div>
+</section>
+<section id="expense" class="panel">
+<div class="card"><h2>खर्च दर्ज करें</h2>
+<label>खर्च का विवरण</label><input id="eName" placeholder="जैसे ट्रांसपोर्ट, मजदूरी, खरीदारी">
+<label>रकम (₹)</label><input id="eAmount" type="number" min="0" placeholder="रकम">
+<label>तारीख</label><input id="eDate" type="date">
+<button class="primary" onclick="addExpense()">खर्च सेव करें</button>
+</div><div class="card"><h2>खर्च सूची</h2><div id="expenseList"></div></div>
+</section>
+<section id="report" class="panel">
+<div class="card"><h2>बिजनेस रिपोर्ट</h2><div id="reportData"></div><button class="primary" onclick="exportData()">डेटा बैकअप डाउनलोड करें</button><p class="hint">बैकअप JSON फाइल में डाउनलोड होगा। इसे सुरक्षित रखें।</p></div>
+</section>
+</main>
+<script>
+const get=(k,d=[])=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let bookings=get('svd_bookings'),items=get('svd_items'),expenses=get('svd_expenses');
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+function refresh(){
+document.getElementById('sBookings').textContent=bookings.length;
+let sales=bookings.reduce((a,b)=>a+Number(b.charge),0),exp=expenses.reduce((a,b)=>a+Number(b.amount),0);
+document.getElementById('sSales').textContent=money(sales);
+document.getElementById('sExpense').textContent=money(exp);
+document.getElementById('sProfit').textContent=money(sales-exp);
+document.getElementById('bookingList').innerHTML=bookings.length?'<table><tr><th>ग्राहक / तारीख</th><th>चार्ज</th><th>बाकी</th></tr>'+bookings.map(b=>`<tr><td>${esc(b.name)}<br><span class="small">${esc(b.event)} • ${esc(b.date)}</span></td><td>${money(b.charge)}</td><td>${money(b.charge-b.advance)}</td></tr>`).join('')+'</table>':'<p class="empty">अभी कोई बुकिंग नहीं</p>';
+document.getElementById('stockList').innerHTML=items.length?'<table><tr><th>सामान</th><th>मात्रा</th><th>रेट</th></tr>'+items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.rate)}</td></tr>`).join('')+'</table>':'<p class="empty">अभी स्टॉक नहीं जोड़ा</p>';
+document.getElementById('useItem').innerHTML=items.map((i,n)=>`<option value="${n}">${esc(i.name)} (मौजूदा: ${i.qty})</option>`).join('');
+document.getElementById('expenseList').innerHTML=expenses.length?'<table><tr><th>विवरण</th><th>रकम</th><th>तारीख</th></tr>'+expenses.map(e=>`<tr><td>${esc(e.name)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td></tr>`).join('')+'</table>':'<p class="empty">अभी खर्च नहीं</p>';
+document.getElementById('reportData').innerHTML=`बुकिंग: <b>${bookings.length}</b><br>कुल बिक्री: <b>${money(sales)}</b><br>कुल खर्च: <b>${money(exp)}</b><br>अनुमानित लाभ: <b>${money(sales-exp)}</b><br>स्टॉक आइटम: <b>${items.length}</b>`;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addBooking(){let name=cName.value.trim(),chargeN=Number(charge.value),adv=Number(advance.value||0);if(!name||charge.value===''||chargeN<0||adv<0||adv>chargeN){alert('नाम, सही चार्ज और एडवांस भरें');return;}bookings.push({name,phone:cPhone.value,event:event.value,date:eventDate.value,address:cAddress.value,charge:chargeN,advance:adv,note:bNote.value});put('svd_bookings',bookings);['cName','cPhone','eventDate','cAddress','charge','advance','bNote'].forEach(x=>document.getElementById(x).value='');refresh();alert('बुकिंग सेव हो गई');}
+function addItem(){let name=iName.value.trim(),qty=Number(iQty.value),cost=Number(iCost.value||0),rate=Number(iRate.value||0);if(!name||iQty.value===''||qty<0){alert('सामान का नाम और मात्रा भरें');return;}items.push({name,qty,cost,rate});put('svd_items',items);['iName','iQty','iCost','iRate'].forEach(x=>document.getElementById(x).value='');refresh();}
+function useStock(){let n=Number(useItem.value),q=Number(useQty.value);if(!items[n]||!Number.isInteger(q)||q<1||q>items[n].qty){alert('सही सामान और उपलब्ध मात्रा दर्ज करें');return;}items[n].qty-=q;put('svd_items',items);useQty.value='';refresh();alert('स्टॉक अपडेट हो गया');}
+function addExpense(){let name=eName.value.trim(),amount=Number(eAmount.value);if(!name||eAmount.value===''||amount<0){alert('खर्च का विवरण और रकम भरें');return;}expenses.push({name,amount,date:eDate.value});put('svd_expenses',expenses);eName.value='';eAmount.value='';eDate.value='';refresh();}
+function exportData(){let blob=new Blob([JSON.stringify({bookings,items,expenses},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ShreeVinayakDecoration-backup.json';a.click();URL.revokeObjectURL(a.href);}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');}));
+refresh();
+</script>
+</body></html>
